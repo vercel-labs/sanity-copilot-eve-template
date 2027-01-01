@@ -19,13 +19,13 @@ pnpm fix            # ultracite (Biome) auto-fix
 pnpm build          # eve build
 eve deploy          # deploy to Vercel production (use this, not raw `vercel deploy`)
 npx eve info        # print the discovered surface + discovery diagnostics
-pnpm eval:offline   # six offline evals on mock models (EVE_MOCK_MODEL=1 eve eval offline)
+pnpm eval:offline   # seven offline evals on mock models (EVE_MOCK_MODEL=1 eve eval offline)
 pnpm eval           # three live evals on real models (eve eval live); costs money, not part of validate
 pnpm sync:shared    # copy shared-references/ into both writing-quality skills (also runs before dev and build)
-pnpm validate       # shared-reference check + check + typecheck + eve info + eval:offline in one command
+pnpm validate       # shared-reference check + check + typecheck + test:smoke + eve info + eval:offline in one command
 ```
 
-`pnpm test:smoke` runs focused asset path, URL, download limit, and pagination regressions without network calls or credentials. The broader checks are six offline evals under `evals/offline/` that run the real tools, approvals, memory, and subagent delegation on mock models, so they need no model provider. `EVE_MOCK_MODEL=1` swaps every agent's model for a mock from `agent/lib/mock-model.ts`; never set it on a deployment. Verify changes with `pnpm validate` (the shared-reference copies must be up to date, lint, typecheck, and discovery diagnostics must all report 0 errors / 0 warnings, and every offline eval must pass), then exercise the agent in the `pnpm dev` TUI.
+`pnpm test:smoke` runs focused asset path, URL, download limit, and pagination regressions without network calls or credentials. The broader checks are seven offline evals under `evals/offline/` that run the real tools, approvals, memory, and subagent delegation on mock models, so they need no model provider. `EVE_MOCK_MODEL=1` swaps every agent's model for a mock from `agent/lib/mock-model.ts`; never set it on a deployment. Verify changes with `pnpm validate` (the shared-reference copies must be up to date, lint, typecheck, and discovery diagnostics must all report 0 errors / 0 warnings, and every smoke test and offline eval must pass), then exercise the agent in the `pnpm dev` TUI.
 
 Three live evals under `evals/live/` (`research/quick`, `review/revise`, `quality/short-draft`) run with `pnpm eval`. They call real models through the AI Gateway, so every run costs money and they are not part of `pnpm validate`. They need Gateway credentials for a team that allows the `google` provider (the decision model is `google/gemini-decision-1`) and has a credit balance.
 
@@ -66,5 +66,5 @@ Three live evals under `evals/live/` (`research/quick`, `review/revise`, `qualit
 
 ## Before committing
 
-- `pnpm validate` passes (shared-reference check, Ultracite check, `tsc`, `eve info` with 0 errors / 0 warnings, and the offline evals).
+- `pnpm validate` passes (shared-reference check, Ultracite check, `tsc`, `pnpm test:smoke`, `eve info` with 0 errors / 0 warnings, and the offline evals).
 - No secrets, `node_modules`, or build output (`.eve`, `.vercel`, `.output`) staged.

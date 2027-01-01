@@ -74,8 +74,9 @@ agent/
 evals/
   evals.config.ts           # shared eval defaults (judge model, concurrency, timeout)
   shared.ts                 # helpers: toolScript, asRecord, hasFindings
-  offline/                  # six evals on mock models (pnpm eval:offline)
+  offline/                  # seven evals on mock models (pnpm eval:offline)
     delete-approval.eval.ts       # delete_asset waits for approval; a denial rejects it
+    delete-approval-repeat.eval.ts # approving one delete does not approve the next
     memory.eval.ts                # a saved preference is recalled in the next session
     research-cap.eval.ts          # research rejects a message over 15,000 characters
     research-delegation.eval.ts   # research prefixes the depth and returns the structured result
@@ -161,10 +162,10 @@ There is no application database.
 - **Type checking:** `pnpm typecheck` (tsc).
 - **Lint/format:** `pnpm check` / `pnpm fix` (Ultracite, a Biome preset; config in `biome.jsonc`).
 - **Discovery diagnostics:** `npx eve info` (must report 0 errors / 0 warnings).
-- **Offline evals:** `pnpm eval:offline` (`EVE_MOCK_MODEL=1 eve eval offline`) runs the six evals under `evals/offline/` on mock models, with no model provider call. They cover the `delete_asset` approval gate, memory recall across sessions, the `research` message cap, `research` and `review_draft` delegation, and `upload_asset` refusing a path under `eve/memory/`.
+- **Offline evals:** `pnpm eval:offline` (`EVE_MOCK_MODEL=1 eve eval offline`) runs the seven evals under `evals/offline/` on mock models, with no model provider call. They cover denial and repeated approval prompts for `delete_asset`, memory recall across sessions, the `research` message cap, `research` and `review_draft` delegation, and `upload_asset` refusing a path under `eve/memory/`.
 - **Live evals:** `pnpm eval` (`eve eval live`) runs the three evals under `evals/live/` on real models through the AI Gateway. They cover a quick `research` call returning at least one finding, `review_draft` returning `revise` with issues for a draft full of AI phrasing, and a short draft judged by `DECISION_MODEL` for grounding and plain English. Every run costs money, so they are not part of `pnpm validate`. They need AI Gateway credentials for a team that allows the `google` provider (for `google/gemini-decision-1`) and has a credit balance.
 - **Shared references:** `pnpm sync:shared` copies `shared-references/*.md` into both `writing-quality` skills; `node scripts/sync-shared.mjs --check` fails when a copy is out of date.
-- **One command:** `pnpm validate` runs the shared-reference check (`node scripts/sync-shared.mjs --check`), `pnpm check`, `pnpm typecheck`, `eve info`, and `pnpm eval:offline`.
+- **One command:** `pnpm validate` runs the shared-reference check (`node scripts/sync-shared.mjs --check`), `pnpm check`, `pnpm typecheck`, `pnpm test:smoke`, `eve info`, and `pnpm eval:offline`.
 - **Asset regressions:** `pnpm test:smoke` checks path guards, URL validation at the SDK boundary, download byte limits, and pagination without network calls or credentials. The offline evals check the plumbing, not model behavior, so verify behavior in the dev TUI or with the live evals.
 
 ## Future considerations

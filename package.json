@@ -21,12 +21,12 @@
     "sync:shared": "node scripts/sync-shared.mjs",
     "test:smoke": "node --experimental-test-module-mocks --test tests/*.test.mjs",
     "typecheck": "tsc",
-    "validate": "node scripts/sync-shared.mjs --check && pnpm run check && pnpm run typecheck && eve info && pnpm run eval:offline"
+    "validate": "node scripts/sync-shared.mjs --check && pnpm run check && pnpm run typecheck && pnpm run test:smoke && eve info && pnpm run eval:offline"
   },
   "dependencies": {
     "@vercel/blob": "2.8.2",
     "@vercel/connect": "2.9.3",
-    "ai": "7.1.4",
+    "ai": "7.1.23",
     "eve": "1.34.0",
     "zod": "4.6.7"
   },

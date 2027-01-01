@@ -221,7 +221,7 @@ This project uses [Ultracite](https://www.ultracite.ai/) (a [Biome](https://biom
 ```bash
 pnpm check      # check formatting and lint rules
 pnpm fix        # auto-fix what is fixable
-pnpm validate   # shared-reference check, lint, typecheck, eve info, and the offline evals
+pnpm validate   # shared-reference check, lint, typecheck, smoke tests, eve info, and the offline evals
 ```
 
 ### Setting up the connectors by hand
