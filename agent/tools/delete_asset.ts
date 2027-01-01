@@ -10,8 +10,7 @@ import { checkBlobUrl } from "#lib/blob-url.js";
  * @remarks
  * Authorization resolves from the ambient Vercel OIDC credentials; no `BLOB_READ_WRITE_TOKEN`
  * is required. Deletion is irreversible, so this tool is gated on human approval: in Slack
- * it renders as an approve/deny button. The `url` is model-supplied, so only what
- * {@link checkBlobUrl} accepts is deleted.
+ * it renders as an approve/deny button.
  */
 export default defineTool({
   approval: always(),

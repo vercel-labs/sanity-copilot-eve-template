@@ -9,8 +9,7 @@ import { checkBlobUrl } from "#lib/blob-url.js";
  * @remarks
  * Authorization resolves from the ambient Vercel OIDC credentials; no `BLOB_READ_WRITE_TOKEN`
  * is required. Use it to confirm an asset exists, or to check its size or content type before
- * downloading. Returns `exists: false` when the asset is not found. The `url` is model-supplied,
- * so only what {@link checkBlobUrl} accepts is looked up.
+ * downloading. Returns `exists: false` when the asset is not found.
  */
 export default defineTool({
   description:
